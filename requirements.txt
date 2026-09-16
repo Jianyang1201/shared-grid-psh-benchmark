@@ -1,0 +1,9 @@
+# Direct third-party dependencies found in the curated Python sources.
+# Versions are intentionally unpinned: the tested environment versions were not verified.
+# gurobipy requires a valid Gurobi installation/license; no credentials are bundled.
+numpy
+pandas
+openpyxl
+xlsxwriter
+lxml
+gurobipy
