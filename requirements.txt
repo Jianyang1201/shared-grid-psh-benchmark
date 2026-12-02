@@ -1,9 +1,22 @@
-# Direct third-party dependencies found in the curated Python sources.
-# Versions are intentionally unpinned: the tested environment versions were not verified.
-# gurobipy requires a valid Gurobi installation/license; no credentials are bundled.
-numpy
-pandas
-openpyxl
-xlsxwriter
-lxml
-gurobipy
+# Python >= 3.11 (tested with Python 3.14). Lower bounds are the versions the release was tested with.
+#
+# Optimisation: gurobipy needs a valid Gurobi licence (results produced with Gurobi 13.0, also tested with 14.0; free academic
+# licences are available). Without a licence only the plotting scripts and
+# tools/representative_markets.py can be run.
+gurobipy>=13.0
+numpy>=2.4
+pandas>=3.0
+scipy>=1.17
+openpyxl>=3.1
+pyarrow>=24.0
+# Plotting (plotting/)
+matplotlib>=3.10
+geopandas>=1.1
+pyogrio>=0.12
+shapely>=2.1
+pypdfium2>=5.9
+Pillow>=12.1
+# Optional:
+#   python-docx  Word version of Supplementary Tables S4-S5 (sensitivity/diagnostics/tables_s4_s5.py;
+#                use --no-docx to write the CSV files only)
+#   adjustText   label repelling in Fig. S5 (plotting/figS05_spread_vs_profit.py)
