@@ -8,11 +8,8 @@ from typing import Dict, Iterable, List, Optional, Tuple
 
 import pandas as pd
 
-import sys
-
-# Locate shared paths from this script, independent of the working directory.
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "code"))
-from common.paths import PROJECT_ROOT
+# Repository root, located from this script (independent of the working directory).
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 
 WIND_SOLAR_DIR = PROJECT_ROOT / "data" / "raw" / "wind_solar"
@@ -191,7 +188,7 @@ def find_input_files():
     wind_solar_dir = Path(WIND_SOLAR_DIR)
     price_dir = Path(PRICE_DIR)
 
-    log(f"扫描风光数据目录: {wind_solar_dir}")
+    log(f"Scanning wind/PV directory: {wind_solar_dir}")
     if not wind_solar_dir.exists():
         read_errors.append({
             "country": "",
@@ -212,9 +209,9 @@ def find_input_files():
             continue
         score, reason = score_candidate(path, country, variable)
         candidates.setdefault((country, variable), []).append(MatchedFile(path, score, reason))
-        log(f"匹配风光候选: {variable}_{country} <- {path.name}")
+        log(f"Wind/PV candidate: {variable}_{country} <- {path.name}")
 
-    log(f"扫描电价数据目录: {price_dir}")
+    log(f"Scanning price directory: {price_dir}")
     if not price_dir.exists():
         read_errors.append({
             "country": "",
@@ -234,7 +231,7 @@ def find_input_files():
             continue
         score, reason = score_candidate(path, country, "Price")
         candidates.setdefault((country, "Price"), []).append(MatchedFile(path, score, reason))
-        log(f"匹配电价候选: Price_{country} <- {path.name}")
+        log(f"Price candidate: Price_{country} <- {path.name}")
 
     for variable in VARIABLES:
         for country in COUNTRIES:
@@ -370,7 +367,7 @@ def normalize_datetime_index(df: pd.DataFrame) -> pd.DataFrame:
     values = parse_numeric_series(working["value"])
     invalid_time_rows = int(datetimes.isna().sum())
     if invalid_time_rows:
-        log(f"  warning: {invalid_time_rows} 行时间无法解析，已忽略")
+        log(f"  warning: {invalid_time_rows} rows with unparsable time ignored")
     normalized = pd.DataFrame({"value": values.to_numpy()}, index=datetimes)
     normalized = normalized[~normalized.index.isna()].sort_index()
     normalized.attrs["invalid_time_rows"] = invalid_time_rows
@@ -378,7 +375,7 @@ def normalize_datetime_index(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def read_wind_solar_file(file_path: Path) -> pd.DataFrame:
-    log(f"正在读取风光文件: {file_path}")
+    log(f"Reading wind/PV file: {file_path}")
     if file_path.suffix.lower() in {".csv", ".txt"}:
         raw = read_text_table(file_path, usecols=[0, 1], min_columns=2)
     elif file_path.suffix.lower() in {".xlsx", ".xls"}:
@@ -389,7 +386,7 @@ def read_wind_solar_file(file_path: Path) -> pd.DataFrame:
 
 
 def read_price_file(file_path: Path) -> pd.DataFrame:
-    log(f"正在读取电价文件: {file_path}")
+    log(f"Reading price file: {file_path}")
     if file_path.suffix.lower() in {".csv", ".txt"}:
         raw = read_text_table(file_path, usecols=[2, 4], min_columns=5)
     elif file_path.suffix.lower() in {".xlsx", ".xls"}:
@@ -481,7 +478,7 @@ def extract_year_series(
         })
 
     if len(duplicate_times):
-        log(f"  warning: {variable}_{country} {year} 有 {len(duplicate_times)} 个重复时间戳，保留第一条")
+        log(f"  warning: {variable}_{country} {year} has {len(duplicate_times)} duplicate timestamps; first kept")
     deduped = no_feb29[~no_feb29.index.duplicated(keep="first")]
     actual_index = pd.DatetimeIndex(deduped.index).unique().sort_values()
     missing_times = expected.difference(actual_index)
@@ -526,7 +523,7 @@ def extract_year_series(
         "notes": "; ".join(notes),
     }
     if status == "OK":
-        log(f"  OK: {variable}_{country} {year} 满足 8760 小时")
+        log(f"  OK: {variable}_{country} {year} has 8760 hours")
     else:
         log(
             f"  warning: {variable}_{country} {year} "
@@ -542,7 +539,7 @@ def build_year_sheet(
     missing_details: List[dict],
     duplicate_details: List[dict],
 ) -> pd.DataFrame:
-    log(f"正在构建 {year} sheet")
+    log(f"Building sheet {year}")
     rows: List[List[object]] = []
     for variable in VARIABLES:
         for country in COUNTRIES:
@@ -567,7 +564,7 @@ def write_result_excel(
     missing_details: List[dict],
     duplicate_details: List[dict],
 ) -> None:
-    log(f"正在写出主结果: {RESULT_PATH}")
+    log(f"Writing result workbook: {RESULT_PATH}")
     engine = preferred_excel_engine()
     if engine == "openpyxl":
         write_result_excel_openpyxl_stream(
@@ -625,7 +622,7 @@ def write_check_summary(
     duplicate_details: List[dict],
     read_errors: List[dict],
 ) -> None:
-    log(f"正在写出检查文件: {CHECK_SUMMARY_PATH}")
+    log(f"Writing check summary: {CHECK_SUMMARY_PATH}")
     engine = preferred_excel_engine()
     with pd.ExcelWriter(CHECK_SUMMARY_PATH, engine=engine) as writer:
         pd.DataFrame(
@@ -689,7 +686,7 @@ def read_all_data(matched: Dict[str, Dict[str, Optional[Path]]], read_errors: Li
         for country in COUNTRIES:
             file_path = matched[variable][country]
             if file_path is None:
-                log(f"warning: {variable}_{country} 未匹配到文件")
+                log(f"warning: no file matched for {variable}_{country}")
                 continue
             try:
                 if variable in {"Wind", "PV"}:
@@ -697,7 +694,7 @@ def read_all_data(matched: Dict[str, Dict[str, Optional[Path]]], read_errors: Li
                 else:
                     df = read_price_file(file_path)
                 all_data[variable][country] = df
-                log(f"读取完成: {variable}_{country}, rows={len(df)}")
+                log(f"Read: {variable}_{country}, rows={len(df)}")
             except Exception as exc:
                 read_errors.append({
                     "country": country,
@@ -705,7 +702,7 @@ def read_all_data(matched: Dict[str, Dict[str, Optional[Path]]], read_errors: Li
                     "file": str(file_path),
                     "error_message": repr(exc),
                 })
-                log(f"error: 读取失败 {variable}_{country}: {exc}")
+                log(f"error: failed to read {variable}_{country}: {exc}")
     return all_data
 
 
@@ -732,7 +729,7 @@ def main() -> None:
     yearly_df = pd.DataFrame(yearly_check)
     problem_df = yearly_df[yearly_df["status"] != "OK"] if not yearly_df.empty else yearly_df
     log("")
-    log("处理完成")
+    log("Done")
     log(f"result.xlsx: {RESULT_PATH}")
     log(f"data_check_summary.xlsx: {CHECK_SUMMARY_PATH}")
     log(f"yearly_check rows: {len(yearly_check)}")
@@ -740,7 +737,7 @@ def main() -> None:
     log(f"duplicate_hours_detail rows: {len(duplicate_details)}")
     log(f"read_errors rows: {len(read_errors)}")
     if problem_df.empty:
-        log("所有国家、变量、年份均满足 8760 小时，且无重复时间和空值。")
+        log("All countries, variables and years have 8760 hours, with no duplicate timestamps or missing values.")
     else:
         summary = (
             problem_df.groupby(["variable", "country"], dropna=False)
@@ -752,7 +749,7 @@ def main() -> None:
             )
             .reset_index()
         )
-        log("存在需要检查的问题：")
+        log("Issues to check:")
         for _, row in summary.iterrows():
             log(
                 f"  {row['variable']}_{row['country']} years={row['years']} "
