@@ -1,4 +1,4 @@
-"""Fig. 2: case scope and inputs. a 28 markets; b system schematic (supplied PDF);
+"""Fig. 2: case scope and inputs. a 28 markets; b wind, PV and PSH connected through a collector substation;
 c-e annual mean wind CF, PV CF and day-ahead price per market and year.
 
 The schematic (data/external/fig2_b.pdf, a Visio export; not distributed with the repository) is cropped
@@ -74,7 +74,7 @@ def draw_study_area_map(ax):
     ax.set_xlim(minx - 0.002 * dx, maxx + 0.002 * dx)
     ax.set_ylim(miny - 0.004 * dy, maxy + 0.004 * dy)
     ax.set_aspect("equal", adjustable="box")
-    ax.set_anchor("W")
+    ax.set_anchor("C")
     ax.set_axis_off()
 
 
@@ -98,8 +98,8 @@ def draw_schematic(ax):
     shown = min(pos.width * fig.get_figwidth() / ((right - left) / 72),
                 pos.height * fig.get_figheight() / ((top - bottom) / 72))
     image = page.render(scale=S.PANEL_B_DPI * shown / 72, crop=(left, bottom, width - right, height - top)).to_pil()
-    ax.imshow(image)
-    ax.set_anchor("W")
+    ax.imshow(image, aspect="equal", interpolation="none")
+    ax.set_anchor("C")
     ax.set_axis_off()
 
 
@@ -155,15 +155,18 @@ def draw_heatmap(ax, values, title, cbar_label, cmap, show_ylabels):
 def draw(frames, out_dir=None, name=NAME):
     common.apply_rc(S.rc)
     cmaps = S.CMAPS
-    fig =plt.figure(figsize=S.FIGSIZE, facecolor="white")
+    fig = plt.figure(figsize=S.FIGSIZE, facecolor="white")
     gs = fig.add_gridspec(2, 6, **S.GRID)
     top = gs[0, :].subgridspec(1, 2, **S.TOP_GRID)
     ax_a, ax_b = fig.add_subplot(top[0, 0]), fig.add_subplot(top[0, 1])
     ax_c, ax_d, ax_e = (fig.add_subplot(gs[1, 2 * i:2 * i + 2]) for i in range(3))
     draw_study_area_map(ax_a)
-    add_panel_label(ax_a, "a")
     draw_schematic(ax_b)
-    add_panel_label(ax_b, "b")
+    # Anchor both letters to the grid, independent of the map and PDF aspect ratios.
+    for ax, label in ((ax_a, "a"), (ax_b, "b")):
+        slot = ax.get_position(original=True)
+        fig.text(slot.x0, slot.y1 + 0.018 * slot.height, label, fontsize=9.2,
+                 fontweight="bold", va="bottom", ha="left", color="#202020")
     draw_heatmap(ax_c, frames["wind"], "Annual mean wind capacity factor", "%", cmaps["wind"], True)
     draw_heatmap(ax_d, frames["pv"], "Annual mean PV capacity factor", "%", cmaps["pv"], False)
     draw_heatmap(ax_e, frames["price"], "Annual mean price", "EUR/MWh", cmaps["price"], False)

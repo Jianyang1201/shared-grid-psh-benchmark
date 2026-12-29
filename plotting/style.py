@@ -76,9 +76,9 @@ FIG02 = NS(
     HEATMAP_COLOR_LEVELS=8,
     CMAPS={"wind": "BuPu", "pv": "YlOrBr", "price": "YlGnBu"},   # ColorBrewer, HEATMAP_COLOR_LEVELS classes
     MAP_FILL="#d8e3e6", MAP_EDGE="#f8faf9", MAP_EDGE_LW=0.50, MAP_BOUNDARY="#93a1a6", MAP_BOUNDARY_LW=0.32,
-    FIGSIZE=(7.35, 6.45),
-    GRID=dict(height_ratios=[1.16, 1.34], left=0.055, right=0.982, bottom=0.068, top=0.972, wspace=0.82, hspace=0.18),
-    TOP_GRID=dict(width_ratios=[1.00, 1.12], wspace=0.020),
+    FIGSIZE=(7.35, 6.66),
+    GRID=dict(height_ratios=[1.28, 1.34], left=0.055, right=0.982, bottom=0.068, top=0.972, wspace=0.82, hspace=0.15),
+    TOP_GRID=dict(width_ratios=[0.41, 0.59], wspace=0.020),
 )
 
 # Fig. 4
@@ -220,7 +220,7 @@ FIG09 = NS(
     savefig={"bbox_inches": "tight"},
 )
 
-# Fig. S4
+# figS04_vre_only_capacity (not in the current paper)
 FIGS04 = NS(
     rc={"font.family": "sans-serif", "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
         "font.size": 7, "axes.labelsize": 7, "xtick.labelsize": 6.5, "ytick.labelsize": 6.5,
@@ -236,7 +236,7 @@ FIGS04 = NS(
     CROP_PAD=.035,
 )
 
-# Fig. S5
+# figS05_spread_vs_profit (not in the current paper)
 FIGS05 = NS(
     rc={
         "font.family": "Arial",
@@ -420,7 +420,7 @@ FIGS03.rc = {
     "axes.unicode_minus": True,
 }
 
-# Fig. S6
+# Fig. S4
 FIGS06 = NS(
     rc={
         "font.family": "sans-serif",
@@ -451,7 +451,7 @@ FIGS06 = NS(
     savefig={"bbox_inches": "tight"},
 )
 
-# Fig. S7
+# Fig. S5
 FIGS07 = NS(
     rc={
         "font.family": "sans-serif",

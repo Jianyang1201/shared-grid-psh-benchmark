@@ -25,7 +25,7 @@ from plotting import common, style   # noqa: E402
 S = style.FIG08
 NAME = "fig08_operation"
 # Two lines: the one-line form of the longer label runs past the fixed canvas.
-TEXT = {"b_xlabel": "Would-be curtailment in the same-capacity\nwind–PV-only reference (MW)"}
+TEXT = {"b_xlabel": "Would-be curtailment in the same-capacity\nwind–PV-only case (MW)"}
 
 
 def load():
