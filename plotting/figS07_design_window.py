@@ -1,4 +1,4 @@
-"""Fig. S7: design-window sensitivity of the hybrid design.
+"""Fig. S5: design-window sensitivity of the hybrid design.
 a, b wind and PV capacity of the six single-year designs C_y, their mean and the joint 2019-2024
 design C_h*; c NAB_h per year: single-year design in its own year ("yy-1Y") next to the joint design
 in the same year ("yy-J"), plus the six-year means. Colour scale of c centred at zero, saturated at

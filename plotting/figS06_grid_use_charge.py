@@ -1,4 +1,4 @@
-"""Fig. S6: grid-use charge on pumping energy for standalone PSH (2019-2024 mean annual performance).
+"""Fig. S4: grid-use charge on pumping energy for standalone PSH (2019-2024 mean annual performance).
 
 Main figure: a annual net arbitrage profit, b break-even initial investment, against the charge;
 grey lines = markets, bands = 10-90th and 25-75th percentiles across markets, black = mean,

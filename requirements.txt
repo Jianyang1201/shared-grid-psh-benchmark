@@ -17,6 +17,6 @@ shapely>=2.1
 pypdfium2>=5.9
 Pillow>=12.1
 # Optional:
-#   python-docx  Word version of Supplementary Tables S4-S5 (sensitivity/diagnostics/tables_s4_s5.py;
+#   python-docx  Word version of the two parts of Supplementary Table S7 (sensitivity/diagnostics/tables_s4_s5.py;
 #                use --no-docx to write the CSV files only)
-#   adjustText   label repelling in Fig. S5 (plotting/figS05_spread_vs_profit.py)
+#   adjustText   label repelling in a diagnostic figure (plotting/figS05_spread_vs_profit.py)

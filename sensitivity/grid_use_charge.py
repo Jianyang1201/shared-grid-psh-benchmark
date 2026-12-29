@@ -47,7 +47,7 @@ def main():
         be_psh_mean=("be_psh", "mean"), be_psh_median=("be_psh", "median"),
         markets_pi_negative=("pi_psh", lambda s: int((s < 0).sum())),
         psh_pumping_mwh_mean=("psh_pumping_mwh", "mean"), psh_full_cycles_mean=("psh_full_cycles", "mean"),
-        **{f"{col}_p{q}": (col, lambda s, q=q: s.quantile(q / 100))   # across markets (Fig. S6 bands)
+        **{f"{col}_p{q}": (col, lambda s, q=q: s.quantile(q / 100))   # across markets (Fig. S4 bands)
            for col in ("pi_psh", "be_psh") for q in (10, 25, 75, 90)},
     ).reset_index()
     io.write_xlsx(config.RESULTS_DIR / f"{step}.xlsx", {

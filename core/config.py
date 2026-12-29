@@ -20,7 +20,7 @@ MARKET_NAMES = dict(zip(MARKETS, (
     "Spain", "Finland", "France", "Greece", "Croatia", "Hungary", "Ireland", "Italy", "Lithuania",
     "Luxembourg", "Latvia", "Netherlands", "Norway", "Poland", "Portugal", "Romania", "Sweden",
     "Slovenia", "Slovakia", "United Kingdom")))
-# Medoids of k=4 average-linkage clusters of top4-bottom4 daily spreads (Supplementary Fig. S2),
+# Medoids of k=4 average-linkage clusters of top4-bottom4 daily spreads (Supplementary Fig. S1),
 # in the row-major panel order of Fig. 5.
 REPRESENTATIVE_MARKETS = ("ES", "CZ", "UK", "IE")
 

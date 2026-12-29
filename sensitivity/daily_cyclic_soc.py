@@ -1,4 +1,4 @@
-"""Daily-cyclic storage (reviewer comment R3-2): perfect foresight with a daily storage cycle (S0-D) vs the annual
+"""Daily-cyclic storage (robustness check): perfect foresight with a daily storage cycle (S0-D) vs the annual
 cycle of the main results (S0).
 
 S0    annual perfect foresight per year, E[0] = E[8760] = E_max, no daily constraint (run/01, run/03).

@@ -1,6 +1,6 @@
-"""Supplementary Fig. S8: duration curves of the net exchange at the shared 1 MW grid connection.
+"""Supplementary Fig. S6: duration curves of the net exchange at the shared 1 MW grid connection.
 
-One panel per market (4 x 7, market order of Fig. S2 and S9: config.MARKETS, alphabetical, row-major). Each
+One panel per market (4 x 7, market order of Fig. S2: config.MARKETS, alphabetical, row-major). Each
 panel shows the three cases of run/06 (standalone PSH, wind-PV only at C_v*, hybrid at C_h*): all 52,560
 hours of 2019-2024 sorted from the highest to the lowest net exchange / connection capacity (+1 = full
 export, -1 = full import); x = share of hours (%). S0 perfect foresight. The label in each panel gives the

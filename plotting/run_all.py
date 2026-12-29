@@ -3,7 +3,7 @@
 Usage: python plotting/run_all.py [name ...]     e.g. python plotting/run_all.py fig05 figS02
 Each script's main() is called in turn; a failing script is reported and the others still run.
 The exit code is 1 if any script failed. Scripts whose input file is missing are skipped with a note
-(e.g. Fig. S3 and Fig. S8 before run/03 and run/06 have written their hourly files).
+(e.g. Fig. S3 and Fig. S6 before run/03 and run/06 have written their hourly files).
 """
 import importlib
 import sys
@@ -30,16 +30,16 @@ SCRIPTS = [
     ("fig08_operation", ["results/05_mechanism.xlsx"]),                                 # Fig. 8
     ("fig09_capture_prices", ["results/05_mechanism.xlsx"]),                            # Fig. 9
     ("fig10_storage_duration", ["results/sensitivity_storage_duration.xlsx"]),          # Fig. 10
-    # Supplementary material (Fig. S1-S8), Table E1 and two diagnostic figures
+    # Supplementary material (Fig. S1-S6), Table E1 and four diagnostic figures; file names keep the first-revision numbers
     ("figS01_representative_markets", ["results/representative_markets.xlsx"]),   # Fig. S1
     ("figS02_capacity_response_all", ["results/02_hybrid_sweep.xlsx", "results/03_hybrid_design.xlsx"]),   # Fig. S2
     ("figS03_dispatch_96h", ["results/03_hybrid_design.xlsx", "results/03_hybrid_design/hourly/ES.parquet"]),   # Fig. S3
-    ("figS04_vre_only_capacity", ["results/04_vre_only_design.xlsx"]),   # Fig. S4
-    ("figS05_spread_vs_profit", ["results/01_standalone_psh.xlsx"]),   # Fig. S5
-    ("figS06_grid_use_charge", ["results/sensitivity_grid_use_charge.xlsx"]),   # Fig. S6
-    ("figS07_design_window", ["results/sensitivity_design_window.xlsx"]),   # Fig. S7
+    ("figS04_vre_only_capacity", ["results/04_vre_only_design.xlsx"]),   # diagnostic
+    ("figS05_spread_vs_profit", ["results/01_standalone_psh.xlsx"]),   # diagnostic
+    ("figS06_grid_use_charge", ["results/sensitivity_grid_use_charge.xlsx"]),   # Fig. S4
+    ("figS07_design_window", ["results/sensitivity_design_window.xlsx"]),   # Fig. S5
     ("figS08_connection_duration", ["results/06_connection_utilisation.xlsx",
-                                    "results/06_connection_utilisation/hourly/AT.parquet"]),   # Fig. S8
+                                    "results/06_connection_utilisation/hourly/AT.parquet"]),   # Fig. S6
     ("tableE1_operation", ["results/05_mechanism.xlsx"]),
     ("figS_bcr_exceptions", ["results/diagnostics_bcr_exceptions.xlsx"]),
     ("fig_rolling_horizon", ["results/rolling_horizon.xlsx"]),

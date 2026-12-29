@@ -1,4 +1,4 @@
-"""Rolling-horizon robustness (manuscript Section 3.4.1; see also Table 2 and Supplementary Table S4).
+"""Rolling-horizon robustness (manuscript Section 3.4.1; see also Table 2 and Supplementary Table S7).
 
 a retention of the standalone PSH profit, pi_PSH^Sk / pi_PSH^S0, for S1-S3;
 b retention of the total wind-PV-PSH benefit, NAB_h^Sk / NAB_h^S0, for S1-S3;

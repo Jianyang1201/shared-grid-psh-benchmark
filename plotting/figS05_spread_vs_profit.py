@@ -1,4 +1,4 @@
-"""Fig. S5: average daily price spread vs annual standalone PSH net arbitrage profit, one panel per
+"""Diagnostic (Fig. S5 of the first revision, not in the current paper): average daily price spread vs annual standalone PSH net arbitrage profit, one panel per
 year, points coloured by PSH generation hours (= generation MWh at 1 MW), with OLS fit and 95 % CI.
 
 The spread definition follows Fig. 4 (SPREAD parameter).

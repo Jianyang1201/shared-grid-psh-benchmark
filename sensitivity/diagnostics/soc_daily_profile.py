@@ -1,4 +1,4 @@
-"""Diagnostic for reviewer comment R3-2 (annual vs daily storage cycle): how much the S0 dispatch moves water
+"""Diagnostic for the robustness check of the storage cycle (annual vs daily storage cycle): how much the S0 dispatch moves water
 across days.
 
 S0 = annual perfect foresight with per-year storage, E[0] = E[8760] = E_max and no daily constraint

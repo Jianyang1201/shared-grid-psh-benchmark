@@ -97,7 +97,7 @@ $$\mathrm{BCR}=\frac{B+A(C)+\mathrm{FOM}(C)}{A(C)+\mathrm{FOM}(C)}=1+\frac{B}{A(
 
 with $B=\overline{\Delta\mathrm{NAB}}_{h}$ at $C_h^{*}$ for $\mathrm{BCR}_h$ and $B=\overline{\mathrm{NAB}}_{v}$ at $C_v^{*}$ for $\mathrm{BCR}_v$. Because NAB already nets $A$ and FOM, the numerator is the added market revenue. Break-even is BCR = 1; BCR is NaN at zero capacity. Designs maximise NAB, not BCR.
 
-**E10 Gain over the best alternative use of the connection** (Fig. 7a, Table 2, Table S5):
+**E10 Gain over the best alternative use of the connection** (Fig. 7a, Table 2, Tables S4, S5 and S7–S11):
 
 $$G=\overline{\mathrm{NAB}}_{h}\left(C_h^{*}\right)-\max\left(\overline{\pi}_{PSH},\ \overline{\mathrm{NAB}}_{v}\left(C_v^{*}\right)\right)$$
 
@@ -129,20 +129,54 @@ Both renewable parts are split between wind and PV in proportion to available ou
 
 **O9 Would-be-curtailment bins (Fig. 8b).** Mean $P^{p}$ in the bins $\kappa$ = 0, (0, 0.1], (0.1, 0.2], (0.2, 0.4], (0.4, 0.6], (0.6, 0.8], (0.8, 1.0], > 1.0 MW; aggregated as O8.
 
-**O10 Daily price spread (Fig. 4a, Fig. S5, Fig. S1).** Mean over days of (mean of the 4 highest − mean of the 4 lowest hourly prices); the max − min spread is also reported in `01_standalone_psh.xlsx`.
+**O10 Daily price spread (Fig. 4a, Fig. S1).** Mean over days of (mean of the 4 highest − mean of the 4 lowest hourly prices); the max − min spread is also reported in `01_standalone_psh.xlsx`.
 
-**Connection use (Fig. S8, `run/06`).** Export utilisation $U$ = annual export energy / (1 MW × 8,760 h); duration curves of $g$ / 1 MW for the standalone PSH, the wind–PV-only system at $C_v^{*}$ and the hybrid at $C_h^{*}$.
+**Connection use (Fig. S6, `run/06`).** Export utilisation $U$ = annual export energy / (1 MW × 8,760 h); duration curves of $g$ / 1 MW for the standalone PSH, the wind–PV-only system at $C_v^{*}$ and the hybrid at $C_h^{*}$.
 
 ## 5 Sensitivity and robustness
 
-**Grid-use charge (Fig. S6).** Standalone dispatch re-optimised for each $\tau\in\{0,2.5,5,7.5,10,12.5\}$ EUR/MWh on pumped energy; the charge enters $\pi_{PSH}$ and $BE$; generation is not charged.
+**Grid-use charge (Fig. S4).** Standalone dispatch re-optimised for each $\tau\in\{0,2.5,5,7.5,10,12.5\}$ EUR/MWh on pumped energy; the charge enters $\pi_{PSH}$ and $BE$; generation is not charged.
 
 **Storage duration (Fig. 10).** $d=4,\dots,12$ h with $E^{\max}=d\cdot\bar P^{g}$ and wind/PV fixed at the 8 h design $C_h^{*}$. Panel a: standalone arbitrage revenue $M(d)$ = generation revenue − pumping cost (column `m_psh`); panel b: revenue added by PSH $V(d)=R_h(d,C_h^{*})-R_v(C_h^{*})$ (column `v_hybrid`); both without PSH O&M and reported relative to $d=12$ h, with the number of markets reaching 80 % and 90 %.
 
-**Design window (Fig. S7).** Capacity optimised on each single year, $C^{*}_{(y)}$, compared with the six-year design $C_h^{*}$; every design is then evaluated at fixed capacity in all six years.
+**Design window (Fig. S5).** Capacity optimised on each single year, $C^{*}_{(y)}$, compared with the six-year design $C_h^{*}$; every design is then evaluated at fixed capacity in all six years.
 
-**Rolling horizon (Table 2, Table S4, Table S5).** Experiments S1–S3 (and S0-D) as described in [REPRODUCIBILITY_NOTES.md](../REPRODUCIBILITY_NOTES.md). With $\overline{X}^{Sk}$ the six-year mean under experiment Sk:
+**Rolling horizon (Table 2, Table S7; scenarios in Table S6).** Experiments S1–S3 (and S0-D) as described in [REPRODUCIBILITY_NOTES.md](../REPRODUCIBILITY_NOTES.md). With $\overline{X}^{Sk}$ the six-year mean under experiment Sk:
 
 $$\psi^{Sk}_{PSH}=\frac{\overline{\pi}^{Sk}_{PSH}}{\overline{\pi}^{S0}_{PSH}},\qquad \psi^{Sk}_{\mathrm{NAB}_h}=\frac{\overline{\mathrm{NAB}}^{Sk}_{h}}{\overline{\mathrm{NAB}}^{S0}_{h}},\qquad G^{Sk}=\overline{\mathrm{NAB}}^{Sk}_{h}-\max\left(\overline{\pi}^{Sk}_{PSH},\ \overline{\mathrm{NAB}}_{v}\right)$$
 
 $\mathrm{NAB}_v$ has no storage and is the same in every experiment.
+
+### Added in the second revision
+
+**Out-of-sample tests (Tables S4, S5; `r2_out_of_sample.py`).** $C_h$ and $C_v$ are both optimised on the design years $D$ only and then operated at fixed capacity in the evaluation years $V$, with perfect foresight within each year:
+
+$$G^{D\to V}=\overline{\mathrm{NAB}}_{h}^{V}\left(C_h^{D}\right)-\max\left(\overline{\pi}_{PSH}^{V},\ \overline{\mathrm{NAB}}_{v}^{V}\left(C_v^{D}\right)\right)$$
+
+where the means are taken over $V$ before the maximum. $D\to V$: 2019–2021 → 2022–2024, 2019–2022 → 2023–2024 and 2019–2023 → 2024. Leave one year out: each year is evaluated with the design of the other five, and the six test-year values are averaged before $G$. Without 2022: design and evaluation on the other five years.
+
+**Additional connection cost (Tables S8, S9; `r2_connection_cost.py`).** An extra investment $x$ per MW of wind and PV is charged to the hybrid and to the wind–PV-only case:
+
+$$\Delta F(C)=x\sum_{k}\mathrm{CRF}(r,n_k)\,P_k$$
+
+with $x$ = 50–300 kEUR/MW, at fixed capacities ($C_h^{*}$, $C_v^{*}$) and with re-optimised capacities (100, 200, 300 kEUR/MW).
+
+**Break-even additional investment (Table S9).** If only the hybrid bears the cost, $G$ becomes zero at $I^{BE}=G/\mathrm{CRF}(5\,\%,30\ \mathrm{yr})$, reported per MW of connection and, divided by $P_w+P_{pv}$ of $C_h^{*}$, per MW of wind and PV.
+
+**Break-even cost of a separate connection (Table S9, last column; Section S4.7).** Wind and PV use a new connection of $K$ MW while the PSH keeps the existing one. The break-even cost $x^{*}$ (EUR per MW of new connection) solves
+
+$$\max_{P_w,\,P_{pv},\,K}\left[\overline{\pi}_{PSH}+\overline{\mathrm{NAB}}_{v}(P_w,P_{pv},K)-x^{*}\,\mathrm{CRF}(5\,\%,30\ \mathrm{yr})\,K\right]=\overline{\mathrm{NAB}}_{h}\left(C_h^{*}\right)$$
+
+where $\mathrm{NAB}_v(P_w,P_{pv},K)$ follows the rule of 2.3 with export limit $K$. Sharing is better where the new connection costs more than $x^{*}$. The size of the separate plant must be limited; Table S9 keeps the total capacity $P_w+P_{pv}$ of $C_h^{*}$ (case `same_capacity`). `R2_c4_separate_reoptimized.xlsx` also gives the cases with the same capacities (`fixed_mix`), the same wind and PV investment (`same_vre_invest`) and the same total investment including the connection (`same_total_invest`).
+
+**Pumping and connection capacities (Table S10; `r2_capacity_grid.py`).** $\bar P^{p}\in\{0.6,0.8,1.0,1.2\}$ MW and $G^{ex}=G^{im}\in\{0.75,1.0,1.25,1.5\}$ MW with $\bar P^{g}=1$ MW and $E^{\max}=8$ MWh; $\pi_{PSH}$, $C_h^{*}$ and $C_v^{*}$ are recomputed at each point (wind and PV up to 12 MW each).
+
+**Storage duration (Section S4.8; `r2_storage_duration_G.py`).** $G(d)$ as E10 with $\mathrm{NAB}_h$ and $\pi_{PSH}$ at duration $d$, wind and PV fixed at the 8 h design; $\mathrm{NAB}_v$ does not depend on $d$.
+
+**Fixed-speed pumps (Table S11; `r2_fixed_speed_1_4.py`).** $N$ identical pumps, each off or at rated power:
+
+$$P^{p}_{y,t}=\frac{\bar P^{p}}{N}\,n_{y,t},\qquad n_{y,t}\in\{0,1,\dots,N\}$$
+
+for $N=1$ and $N=4$, in both the standalone PSH and the hybrid at $C_h^{*}$; generation stays continuous. Continuous pumping solved with the same settings is the control. Avoided curtailment is the curtailment rate of the same-capacity reference minus that of the hybrid.
+
+**Wind and PV costs +20 % (Section S4.7; `diagnostics/vre_cost_plus20.py`).** $0.2\,(A(C)+\mathrm{FOM}(C))$ is subtracted from $\mathrm{NAB}_h$ and $\mathrm{NAB}_v$ at the published capacities.

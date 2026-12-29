@@ -1,4 +1,4 @@
-"""Fig. S4: capacities of the independently optimised wind-PV-only design C_v* against the
+"""Diagnostic (Fig. S4 of the first revision, not in the current paper): capacities of the independently optimised wind-PV-only design C_v* against the
 hybrid design C_h* (a wind, b PV, c total), one point per market, 1:1 line dashed.
 
 Data: results/04_vre_only_design.xlsx, sheet comparison.
