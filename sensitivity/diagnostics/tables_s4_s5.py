@@ -1,7 +1,7 @@
 """Retention and gain G for the rolling-horizon and daily-cyclic experiments (Supplementary Table S7).
 
-Table S7 combines the two tables written here, which were Tables S4 and S5 in the first revision; the file names
-and the captions in the Word output keep those numbers.
+Table S7 combines the two tables written here, which were Tables S4 and S5 in the first revision; only the
+file names keep those numbers.
 
 Reads only existing results (no optimisation):
   results/rolling_horizon.xlsx, sheet summary   S0, S1, S2, S3: six-year means of pi_PSH, NAB_h(C_h*), NAB_v(C_v*)
@@ -181,7 +181,7 @@ def write_docx(s4, s5, path, header_pt=9, body_pt=8):
     NAB = [("NAB", ""), ("h", "isub")]
 
     # ---- retention (Table S7)
-    caption([("Table S4. ", ""), ("Retention of the standalone PSH profit ", ""), *PI,
+    caption([("Table S7 (retention). ", ""), ("Retention of the standalone PSH profit ", ""), *PI,
              (" and of the hybrid net annualized benefit ", ""), *NAB,
              (" under daily-cyclic and rolling-horizon operation, relative to annual perfect foresight (S0); "
               "2019–2024 means.", "")])
@@ -200,7 +200,7 @@ def write_docx(s4, s5, path, header_pt=9, body_pt=8):
     doc.add_page_break()
 
     # ---- G (Table S7)
-    caption([("Table S5. ", ""), ("Gain over the best alternative use of the connection, ", ""), ("G", "i"),
+    caption([("Table S7 (gain G). ", ""), ("Gain over the best alternative use of the connection, ", ""), ("G", "i"),
              (" = ", ""), *NAB, (" − max(", ""), *PI, (", NAB", ""), ("v", "isub"),
              ("), by operating experiment (kEUR/yr, 2019–2024 means).", "")])
     hdr = [("Market", 1)] + [(e, 1) for e in EXP]

@@ -7,8 +7,8 @@ Separate : pi_PSH + NAB_v(P_w, P_pv, K) - x * CRF_con * K, wind-PV without PSH o
 Break-even x* : connection cost (EUR/MW) at which the best separate design equals the shared one.
 
 Cases (what the separate plant must have in common with C_h*):
-  fixed_mix          same P_w and P_pv, only K optimised (= published Table S9, mean 751)
-  same_capacity      same P_w + P_pv; mix and K optimised
+  fixed_mix          same P_w and P_pv, only K optimised (reference case, mean 751)
+  same_capacity      same P_w + P_pv; mix and K optimised (= last column of Table S9, mean 1,082)
   same_vre_invest    same wind + PV investment; the connection is paid on top; mix, size and K optimised
   same_total_invest  same total investment, wind + PV + new connection; mix, size and K optimised
 A limit is needed: NAB_v is homogeneous of degree 1 in (P_w, P_pv, K), so for x < NAB_v(C_v*) / CRF_con an
